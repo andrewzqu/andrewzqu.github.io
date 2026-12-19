@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19242d"/>
+      <stop offset="100%" stop-color="#11171e"/>
+    </linearGradient>
+    <linearGradient id="icGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a2f3a"/>
+      <stop offset="100%" stop-color="#181b22"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Subtle drafting crosshairs -->
+  <g stroke="#3c4658" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.5">
+    <line x1="25" y1="175" x2="575" y2="175"/>
+    <line x1="300" y1="20" x2="300" y2="330"/>
+  </g>
+
+  <!-- PCB Board Outline -->
+  <g filter="url(#softShadow)">
+    <rect x="64" y="42" width="472" height="266" rx="14" fill="url(#pcbGrad)" stroke="#7a92ff" stroke-width="1.8"/>
+    <rect x="74" y="52" width="452" height="246" rx="9" fill="none" stroke="#2d3b4d" stroke-width="1"/>
+  </g>
+
+  <!-- Mounting Holes -->
+  <g>
+    <circle cx="92" cy="68" r="10" fill="#d4af5a"/><circle cx="92" cy="68" r="5.5" fill="#121417"/>
+    <circle cx="508" cy="68" r="10" fill="#d4af5a"/><circle cx="508" cy="68" r="5.5" fill="#121417"/>
+    <circle cx="92" cy="282" r="10" fill="#d4af5a"/><circle cx="92" cy="282" r="5.5" fill="#121417"/>
+    <circle cx="508" cy="282" r="10" fill="#d4af5a"/><circle cx="508" cy="282" r="5.5" fill="#121417"/>
+  </g>
+
+  <!-- Copper Routing Traces -->
+  <g fill="none" stroke="#365985" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="212,130 182,130 168,116 102,116"/>
+    <polyline points="212,139 178,139 162,138 102,138"/>
+    <polyline points="212,148 176,148 160,160 102,160"/>
+    <polyline points="212,157 174,157 156,182 102,182"/>
+    <polyline points="212,166 172,166 150,204 102,204"/>
+    <polyline points="212,175 170,175 144,226 102,226"/>
+    <polyline points="380,130 418,130 434,116 498,116"/>
+    <polyline points="380,139 422,139 438,138 498,138"/>
+    <polyline points="380,148 424,148 442,160 498,160"/>
+    <polyline points="380,157 424,157 446,182 498,182"/>
+    <polyline points="380,166 420,166 446,204 498,204"/>
+    <polyline points="380,175 416,175 446,226 498,226"/>
+    <!-- Differential USB pair -->
+    <polyline points="282,234 282,258 292,268 292,292" stroke="#7a92ff" stroke-width="2"/>
+    <polyline points="292,234 292,254 302,264 302,292" stroke="#7a92ff" stroke-width="2"/>
+    <!-- SPI to IMU -->
+    <polyline points="265,106 265,86 196,86 196,102" stroke="#53c29c" stroke-width="1.8"/>
+    <polyline points="276,106 276,80 206,80 206,102" stroke="#53c29c" stroke-width="1.8"/>
+  </g>
+
+  <!-- USB-C Connector -->
+  <g>
+    <rect x="268" y="280" width="60" height="34" rx="5" fill="#8f98a6" stroke="#c8d0dc" stroke-width="1.2"/>
+    <rect x="275" y="286" width="46" height="22" rx="3" fill="#2d333d"/>
+    <text x="298" y="274" text-anchor="middle" fill="#8b97a8" font-family="monospace" font-size="8">USB-C</text>
+  </g>
+
+  <!-- Power Inductor + Buck -->
+  <g>
+    <rect x="130" y="64" width="34" height="30" rx="4" fill="#292f38" stroke="#647084" stroke-width="1.2"/>
+    <text x="147" y="83" text-anchor="middle" fill="#cfd6e2" font-family="monospace" font-size="8.5" font-weight="bold">4R7</text>
+    <rect x="174" y="68" width="14" height="22" rx="2" fill="#8c6239" stroke="#d4af5a" stroke-width="1"/>
+  </g>
+
+  <!-- Dual IMU & Baro Sensors -->
+  <g>
+    <rect x="414" y="64" width="26" height="26" rx="3" fill="#232833" stroke="#7a92ff" stroke-width="1.2"/>
+    <circle cx="420" cy="70" r="1.5" fill="#e5e9f0"/>
+    <text x="427" y="82" text-anchor="middle" fill="#b4c2ff" font-family="monospace" font-size="7">IMU</text>
+
+    <rect x="452" y="66" width="24" height="22" rx="3" fill="#8f98a6" stroke="#d8dde6" stroke-width="1"/>
+    <circle cx="464" cy="77" r="2.2" fill="#181b20"/>
+    <text x="464" y="99" text-anchor="middle" fill="#8b97a8" font-family="monospace" font-size="7">BARO</text>
+  </g>
+
+  <!-- STM32 LQFP-64 Main MCU -->
+  <g>
+    <rect x="232" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="243" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="254" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="265" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="276" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="287" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="298" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="309" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="320" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="331" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="342" y="106" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="353" y="106" width="6" height="14" rx="1" fill="#d4af5a"/>
+    <rect x="232" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="243" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="254" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="265" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="276" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="287" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="298" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="309" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="320" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="331" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="342" y="220" width="6" height="14" rx="1" fill="#d4af5a"/><rect x="353" y="220" width="6" height="14" rx="1" fill="#d4af5a"/>
+    <rect x="212" y="126" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="135" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="144" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="153" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="162" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="171" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="180" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="189" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="198" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="212" y="207" width="14" height="5" rx="1" fill="#d4af5a"/>
+    <rect x="366" y="126" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="135" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="144" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="153" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="162" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="171" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="180" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="189" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="198" width="14" height="5" rx="1" fill="#d4af5a"/><rect x="366" y="207" width="14" height="5" rx="1" fill="#d4af5a"/>
+    <rect x="226" y="120" width="140" height="100" rx="5" fill="url(#icGrad)" stroke="#5b667a" stroke-width="1.5"/>
+    <circle cx="240" cy="134" r="3.5" fill="#7a92ff"/>
+    <text x="296" y="164" text-anchor="middle" fill="#eef1f6" font-family="monospace" font-size="15" font-weight="bold">STM32F405</text>
+    <text x="296" y="182" text-anchor="middle" fill="#8e99ab" font-family="monospace" font-size="9.5">ARM CORTEX-M4 · 168MHz</text>
+    <text x="296" y="198" text-anchor="middle" fill="#53c29c" font-family="monospace" font-size="8.5">REV 2.1 · 4-LAYER</text>
+  </g>
+
+  <!-- Header Pin Rails & Vias -->
+  <circle cx="96" cy="94" r="6" fill="#d4af5a"/><circle cx="96" cy="94" r="3" fill="#121417"/><circle cx="96" cy="116" r="6" fill="#d4af5a"/><circle cx="96" cy="116" r="3" fill="#121417"/><circle cx="96" cy="138" r="6" fill="#d4af5a"/><circle cx="96" cy="138" r="3" fill="#121417"/><circle cx="96" cy="160" r="6" fill="#d4af5a"/><circle cx="96" cy="160" r="3" fill="#121417"/><circle cx="96" cy="182" r="6" fill="#d4af5a"/><circle cx="96" cy="182" r="3" fill="#121417"/><circle cx="96" cy="204" r="6" fill="#d4af5a"/><circle cx="96" cy="204" r="3" fill="#121417"/><circle cx="96" cy="226" r="6" fill="#d4af5a"/><circle cx="96" cy="226" r="3" fill="#121417"/><circle cx="96" cy="248" r="6" fill="#d4af5a"/><circle cx="96" cy="248" r="3" fill="#121417"/><circle cx="96" cy="270" r="6" fill="#d4af5a"/><circle cx="96" cy="270" r="3" fill="#121417"/>
+  <circle cx="504" cy="94" r="6" fill="#d4af5a"/><circle cx="504" cy="94" r="3" fill="#121417"/><circle cx="504" cy="116" r="6" fill="#d4af5a"/><circle cx="504" cy="116" r="3" fill="#121417"/><circle cx="504" cy="138" r="6" fill="#d4af5a"/><circle cx="504" cy="138" r="3" fill="#121417"/><circle cx="504" cy="160" r="6" fill="#d4af5a"/><circle cx="504" cy="160" r="3" fill="#121417"/><circle cx="504" cy="182" r="6" fill="#d4af5a"/><circle cx="504" cy="182" r="3" fill="#121417"/><circle cx="504" cy="204" r="6" fill="#d4af5a"/><circle cx="504" cy="204" r="3" fill="#121417"/><circle cx="504" cy="226" r="6" fill="#d4af5a"/><circle cx="504" cy="226" r="3" fill="#121417"/><circle cx="504" cy="248" r="6" fill="#d4af5a"/><circle cx="504" cy="248" r="3" fill="#121417"/><circle cx="504" cy="270" r="6" fill="#d4af5a"/><circle cx="504" cy="270" r="3" fill="#121417"/>
+  <circle cx="154" cy="118" r="3.4" fill="#d4af5a"/><circle cx="154" cy="118" r="1.6" fill="#0d1117"/><circle cx="168" cy="134" r="3.4" fill="#d4af5a"/><circle cx="168" cy="134" r="1.6" fill="#0d1117"/><circle cx="154" cy="150" r="3.4" fill="#d4af5a"/><circle cx="154" cy="150" r="1.6" fill="#0d1117"/><circle cx="168" cy="198" r="3.4" fill="#d4af5a"/><circle cx="168" cy="198" r="1.6" fill="#0d1117"/><circle cx="154" cy="214" r="3.4" fill="#d4af5a"/><circle cx="154" cy="214" r="1.6" fill="#0d1117"/><circle cx="430" cy="118" r="3.4" fill="#d4af5a"/><circle cx="430" cy="118" r="1.6" fill="#0d1117"/><circle cx="446" cy="136" r="3.4" fill="#d4af5a"/><circle cx="446" cy="136" r="1.6" fill="#0d1117"/><circle cx="430" cy="166" r="3.4" fill="#d4af5a"/><circle cx="430" cy="166" r="1.6" fill="#0d1117"/><circle cx="446" cy="206" r="3.4" fill="#d4af5a"/><circle cx="446" cy="206" r="1.6" fill="#0d1117"/><circle cx="426" cy="232" r="3.4" fill="#d4af5a"/><circle cx="426" cy="232" r="1.6" fill="#0d1117"/><circle cx="264" cy="72" r="3.4" fill="#d4af5a"/><circle cx="264" cy="72" r="1.6" fill="#0d1117"/><circle cx="296" cy="72" r="3.4" fill="#d4af5a"/><circle cx="296" cy="72" r="1.6" fill="#0d1117"/><circle cx="328" cy="72" r="3.4" fill="#d4af5a"/><circle cx="328" cy="72" r="1.6" fill="#0d1117"/><circle cx="264" cy="268" r="3.4" fill="#d4af5a"/><circle cx="264" cy="268" r="1.6" fill="#0d1117"/><circle cx="328" cy="268" r="3.4" fill="#d4af5a"/><circle cx="328" cy="268" r="1.6" fill="#0d1117"/>
+
+  <!-- Silkscreen annotations -->
+  <g fill="#7c8798" font-family="monospace" font-size="8.5">
+    <text x="118" y="294">PWM 1-8 / DSHOT</text>
+    <text x="392" y="294">CAN-FD · UART · SWD</text>
+  </g>
+</svg>

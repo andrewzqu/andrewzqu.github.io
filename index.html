@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Portfolio</title>
+  <meta name="description" content="Electrical Engineering Portfolio — Embedded Systems, PCB Design, Power Electronics, and Hardware Engineering." />
+
+  <!-- Fonts: Inter for crisp grotesque UI & JetBrains Mono for engineering drawing sheet coordinates -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before first paint to prevent flash
+    (function () {
+      try {
+        var saved = localStorage.getItem("ee-portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-name" id="nav-brand">Your Name</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#awards">Awards</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="nav-resume" target="_blank" rel="noopener noreferrer">Resume</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          title="Toggle dark / light mode"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Engineering Drawing Sheet Frame -->
+    <section class="hero-section" aria-label="Introduction">
+      <div class="container">
+        <div class="drawing-sheet">
+          <!-- Top Zone Ruler (1 - 6) -->
+          <div class="sheet-top-ruler" aria-hidden="true">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span>5</span>
+            <span>6</span>
+          </div>
+
+          <div class="sheet-body-wrap">
+            <!-- Left Zone Ruler (A - C) -->
+            <div class="sheet-left-ruler" aria-hidden="true">
+              <span>A</span>
+              <span>B</span>
+              <span>C</span>
+            </div>
+
+            <!-- Inner Title Block Canvas -->
+            <div class="sheet-inner">
+              <h1 class="hero-name" id="hero-name">Your Name</h1>
+              <p class="hero-subtitle" id="hero-subtitle">Electrical Engineering Portfolio</p>
+
+              <div class="hero-grid">
+                <div class="hero-left">
+                  <p class="hero-bio" id="hero-bio"></p>
+
+                  <a href="#footnote-1" class="now-building-box" id="now-building-box">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="now-building-text" id="now-building-text"></span>
+                  </a>
+                </div>
+
+                <div class="hero-right">
+                  <div class="hero-showcase" id="hero-showcase">
+                    <div class="hero-media-frame" id="hero-media-frame">
+                      <img id="hero-image" src="" alt="" />
+                      <div class="hero-reveal-mask" id="hero-reveal-mask" aria-hidden="true"></div>
+                    </div>
+                    <div class="hero-progress-track" aria-hidden="true">
+                      <div class="hero-progress-fill" id="hero-progress-fill"></div>
+                    </div>
+                    <div class="hero-media-meta">
+                      <span class="hero-media-caption" id="hero-media-caption"></span>
+                      <button type="button" class="hero-replay-btn" id="hero-replay-btn">
+                        Route it again
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="content-section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <div class="domain-filters" id="domain-filters" role="tablist" aria-label="Filter projects by electrical engineering domain"></div>
+        </div>
+        <div class="section-rule"></div>
+
+        <!-- Top 3-Column Featured Row -->
+        <div class="projects-grid projects-featured" id="projects-featured"></div>
+
+        <!-- Bottom 4-Column Grid -->
+        <div class="projects-grid projects-standard" id="projects-standard"></div>
+      </div>
+    </section>
+
+    <!-- Awards & Recognition Section -->
+    <section class="content-section" id="awards" aria-labelledby="awards-heading">
+      <div class="container">
+        <h2 class="section-title" id="awards-heading">Awards &amp; Recognition</h2>
+        <div class="section-rule"></div>
+
+        <div class="awards-table" id="awards-table" role="table" aria-label="Awards and Recognition">
+          <div class="awards-head" role="row">
+            <div role="columnheader">Year</div>
+            <div role="columnheader">Award</div>
+            <div role="columnheader">Recognition</div>
+          </div>
+          <div id="awards-rows"></div>
+        </div>
+
+        <!-- Certificates Subsection -->
+        <div class="subsection" id="certificates-section">
+          <h3 class="subsection-title">Certificates</h3>
+          <div class="section-rule section-rule-thin"></div>
+          <div class="certificates-grid" id="certificates-grid"></div>
+        </div>
+
+        <!-- Optional Sponsors / Lab Tools Subsection -->
+        <div class="subsection" id="sponsors-section" hidden>
+          <h3 class="subsection-title" id="sponsors-title">Sponsors &amp; Support</h3>
+          <div class="section-rule section-rule-thin"></div>
+          <div class="sponsors-grid" id="sponsors-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="content-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 class="section-title" id="about-heading">About</h2>
+        <div class="section-rule"></div>
+
+        <div class="about-grid">
+          <div class="about-left">
+            <div class="about-paragraphs" id="about-paragraphs"></div>
+            <dl class="spec-table about-table" id="about-table"></dl>
+          </div>
+          <figure class="about-figure">
+            <div class="about-photo-frame">
+              <img id="about-photo" src="" alt="" />
+            </div>
+            <figcaption class="about-caption" id="about-caption"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="content-section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <div class="section-rule"></div>
+
+        <div class="contact-content">
+          <a class="contact-email" id="contact-email" href="mailto:you@example.com">you@example.com</a>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-copy" id="footer-copy"></p>
+        <p class="footer-footnote" id="footnote-1"></p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-note" id="footer-note"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Left: Gallery Viewer & Thumbnails -->
+        <div class="modal-gallery">
+          <div class="modal-stage">
+            <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous image">‹</button>
+            <img id="modal-main-image" src="" alt="" />
+            <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Next image">›</button>
+          </div>
+          <p class="modal-image-caption" id="modal-image-caption"></p>
+          <div class="modal-thumbs" id="modal-thumbs" role="listbox" aria-label="Project gallery thumbnails"></div>
+        </div>
+
+        <!-- Right: Project Metadata, Overview & Links -->
+        <div class="modal-details">
+          <p class="modal-tagline" id="modal-tagline"></p>
+          <dl class="spec-table modal-spec-table" id="modal-specs"></dl>
+
+          <div class="modal-overview-section">
+            <h3 class="modal-subheading">Overview</h3>
+            <div class="modal-overview" id="modal-overview"></div>
+          </div>
+
+          <div class="modal-highlights-section" id="modal-highlights-section" hidden>
+            <h3 class="modal-subheading">Key Specifications</h3>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+
+          <div class="modal-links" id="modal-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Data (edit this single file to customize everything!) -->
+  <script src="data/portfolio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
