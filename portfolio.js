@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
   profile: {
     name: "Andrew Qu",
-    pageTitle: "Andrew Qu — Electrical Engineering Portfolio",
+    pageTitle: "Andrew Qu —  Engineering Portfolio",
     subtitle: "Electrical & Computer Engineering Portfolio",
     resumeUrl: "#contact", // Replace with "assets/resume.pdf" once you add your resume PDF
     showDomainFilters: true, // Set to false if you want no filter pills above Projects
@@ -56,7 +56,7 @@ window.PORTFOLIO_DATA = {
   // 2. HERO (ENGINEERING DRAWING SHEET)
   // --------------------------------------------------------------------------
   hero: {
-    bio: "Hi! I'm Andrew, an electrical engineering student passionate about Embedded Systems, Mixed-Signal PCB Design, and Power Electronics.",
+    bio: "Hi! I'm Andrew, a current High School student passionate about Embedded Systems, Mixed-Signal PCB Design, ASIC, FPGA, Semiconductors, and Power Electronics.",
     nowBuilding: {
       label: "Now building a custom STM32 flight controller",
       footnoteNumber: "1",
