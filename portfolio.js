@@ -55,8 +55,8 @@ window.PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
   // 2. HERO (ENGINEERING DRAWING SHEET)
   // --------------------------------------------------------------------------
-  hero: {
-    bio: "Hi! I'm Andrew, a current High School student passionate about Embedded Systems, Mixed-Signal PCB Design, ASIC, FPGA, Semiconductors, and Power Electronics. This portfolio aims to show off projects ive made over the years",
+  hero: {    bio: "Hi! I'm Andrew, a current High School student passionate about Embedded Systems, Mixed-Signal PCB Design, ASIC, FPGA, Semiconductors, and Power Electronics. This portfolio aims to show off projects I've made over the years.",
+
     nowBuilding: {
       label: "Now building a custom STM32 flight controller",
       footnoteNumber: "1",
